@@ -1,0 +1,50 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-Wall",
+                "-Iinclude",
+                "-o",
+                "plm_sim",
+                "src/main.cpp",
+                "src/PLMManager.cpp",
+                "src/Product.cpp",
+                "src/ChangeRequest.cpp",
+                "src/Version.cpp",
+                "src/BOMItem.cpp",
+                "src/Metadata.cpp"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "clean",
+            "type": "shell",
+            "command": "rm",
+            "args": ["-f", "plm_sim.exe", "plm_sim"],
+            "group": "build"
+        },
+        {
+            "label": "run",
+            "type": "shell", 
+            "command": ".\\plm_sim.exe",
+            "dependsOn": "build",
+            "group": "test"
+        }
+    ]
+}
